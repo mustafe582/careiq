@@ -11,7 +11,7 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 import pandas as pd
 from python_calamine import CalamineWorkbook
 
-from .config import CQC_DATA_PAGE, CQC_HOSTS, USER_AGENT
+from ..config import CQC_DATA_PAGE, CQC_HOSTS, USER_AGENT
 
 # The words that identify each file's link on CQC's data page.
 LINK_TEXT = {

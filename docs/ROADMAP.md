@@ -49,9 +49,11 @@ Phase 2 starts only when the founder approves the Phase 1 gate and the approval 
 - [ ] CQC API key obtained, and live fields compared with `DATA_DICTIONARY.md`
 - [ ] Depth of past ratings tested on a sample of homes
 - [ ] Database created from migrations
-- [ ] CQC and ONS imports, with validation
-- [ ] Eligibility, rating states and links between registrations
-- [ ] Data quality report
+- [x] Import of CQC's two directory files, with validation
+- [ ] CQC API and ONS imports, with validation
+- [x] Eligibility and rating states
+- [ ] Links between registrations
+- [x] Data quality report, first version
 - [ ] Published files and weekly schedule
 
 **Gate:** eligible homes reconcile to the CQC file, and a repeat import changes nothing.
@@ -136,6 +138,8 @@ Each needs separate approval, including any running costs.
 
 | Question | Resolve in |
 |---|---|
+| Should a home registered under two providers count once or twice? | Phase 1, founder to decide |
+| Should dormant homes count in the totals? | Phase 1, founder to decide |
 | How far back do the API's past ratings go? | Phase 1 |
 | Do the live API's fields match its older documentation? | Phase 1 |
 | Does a weekly import stop the free database from pausing? | Phase 1 |
@@ -150,3 +154,4 @@ Each needs separate approval, including any running costs.
 | Date | Work |
 |---|---|
 | 31 December 2026 | Readiness assessment completed and approved. Specification and instructions corrected. Five supporting documents drafted and approved. Design mockups drafted with sample data, four options compared, and option B approved. Repository created. No application code written |
+| 31 December 2026 | First import of CQC's files dated 1 December 2026. 749 registrations and 21,197 beds, matching a direct count of the file. All blocking checks passed. Found 15 homes registered twice (1,171 beds counted twice) and 20 dormant homes. The checks for borough postcodes and for changes of more than 5% are not built yet |

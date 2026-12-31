@@ -8,9 +8,9 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from .classify import NO_PUBLISHED_RATING, RATED_BY_SERVICE
-from .config import BOROUGHS, NOT_A_RATING, RATINGS
-from .pipeline import Result, dual_pairs
+from ..config import BOROUGHS, NOT_A_RATING, RATINGS
+from ..pipeline.classify import NO_PUBLISHED_RATING, RATED_BY_SERVICE
+from ..pipeline.run import Result, dual_pairs
 
 STATES = (*RATINGS, RATED_BY_SERVICE, NO_PUBLISHED_RATING)
 

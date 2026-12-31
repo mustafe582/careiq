@@ -1,6 +1,6 @@
 import pytest
 
-from careiq.pipeline import run
+from careiq.pipeline.run import run
 
 
 def only(result):

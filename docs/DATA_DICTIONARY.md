@@ -272,7 +272,7 @@ Every eligible home has exactly one state, decided in this order.
 |---|---|
 | Nursing | Registered for care home service with nursing only |
 | Residential | Registered for care home service without nursing only |
-| Both | Registered for both |
+| Both | Registered for both. CQC's files list such a home as nursing only, so this group is empty unless the API shows otherwise |
 | Needs review | Eligible, but registered for neither |
 
 ---
@@ -308,6 +308,38 @@ No metric is a forecast, and none is a CareIQ judgement of quality.
 
 ---
 
-## 9. Deferred
+## 9. What CQC's files contain
+
+Checked against the files dated 1 December 2026. The code keeps only the columns listed in `ingestion/careiq/config.py` and drops the rest as each file is read, including managers' names and telephone numbers.
+
+| Field | Column in the care directory with filters |
+|---|---|
+| `cqc_location_id` | `Location ID` |
+| `care_home_flag` | `Care home?` |
+| `bed_count` | `Care homes beds` |
+| Local authority | `Location Local Authority` |
+| `latitude`, `longitude` | `Location Latitude`, `Location Longitude` |
+| Overall rating and its date | `Location Latest Overall Rating`, `Publication Date` |
+| Inherited rating | `Inherited Rating (Y/N)`. It does not name the earlier registration |
+| `provider_type` | `Provider Ownership Type` |
+| Dormant | `Dormant (Y/N)` |
+| Dual registration | `Location Dual Registered`, and `Primary ID (Dual registration locations)`, which holds Y or N |
+
+The files do not link a home to its earlier registration, and do not identify individual reports. Both must come from the API.
+
+### Values in the rating column that are not ratings
+
+`Not Rated`, `Not applicable`, `Insufficient evidence to rate`, `No Approved Rating`, `Not yet assessed`, `Evidence requirements partially / not yet scored`, `Regulations met` and `Not all regulations met`. A home with one of these goes to rating state 2 or 3. Any value not on this list stops publication.
+
+### Dual registration and dormant homes
+
+- **Dual registration:** one home registered under two providers, so it has two CQC IDs. CQC marks one as the primary, and says to leave out the other when measuring provision.
+- **Dormant:** registered, but nobody is using the service.
+
+The eligibility rule currently counts both. How they should be counted is an open question in `ROADMAP.md`.
+
+---
+
+## 10. Deferred
 
 These are not created in V1: `profiles`, `saved_locations`, `saved_providers`, and any tables for saved searches or saved comparisons.

@@ -5,10 +5,10 @@ import sys
 from pathlib import Path
 
 from .config import DUAL_COLUMNS, LOCATION_COLUMNS, RATING_COLUMNS
-from .cqc_files import LayoutChanged, download, read_table
-from .pipeline import dual_pairs, run
-from .quality import run_checks
+from .pipeline.run import dual_pairs, run
 from .report import build
+from .sources.cqc_files import LayoutChanged, download, read_table
+from .validation.quality import run_checks
 
 
 def main() -> int:

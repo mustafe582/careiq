@@ -68,13 +68,13 @@ The founder approved these decisions on 31 December 2026.
 | Website | Next.js, React, TypeScript in strict mode |
 | Styling | Tailwind CSS, shadcn/ui, Lucide icons |
 | Map | Leaflet with marker clustering |
-| Data processing | Python, Pandas, Pydantic |
+| Data processing | Python 3.13, Pandas, Pydantic. `python-calamine` reads CQC's spreadsheet files |
 | Database | PostgreSQL with PostGIS, on Supabase |
 | Automation | GitHub Actions |
 | Hosting | Vercel |
 | Testing | Pytest, Vitest, Playwright, ESLint |
 
-Exact versions are chosen and fixed when each part is first set up: data tools in Phase 1, website tools in Phase 2. Use current stable releases, and commit the lock files.
+Exact versions are chosen and fixed when each part is first set up: data tools in Phase 1, website tools in Phase 2. Use current stable releases, and commit the lock files. The data tools are fixed in `ingestion/constraints.txt`.
 
 ---
 
@@ -136,9 +136,10 @@ careiq/
 │   ├── lib/               Loading published data, formatting
 │   └── tests/
 ├── ingestion/
-│   ├── sources/           CQC downloads, CQC API, ONS
-│   ├── pipeline/          Classify, link, load, publish
-│   ├── validation/        Pydantic models, quality checks
+│   ├── careiq/            The Python package
+│   │   ├── sources/       CQC downloads, CQC API, ONS
+│   │   ├── pipeline/      Classify, link, load, publish
+│   │   └── validation/    Pydantic models, quality checks
 │   └── tests/
 ├── database/
 │   ├── migrations/

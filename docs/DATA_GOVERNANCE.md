@@ -85,6 +85,9 @@ If any of these fails, the existing site stays in place.
 | Large changes | Homes in any borough change by no more than 5% since the last import, unless a person confirms it |
 | Rating values | Every value is on the list of known CQC values |
 | Rating state | Every eligible home has exactly one state |
+| Agreement | Both CQC files give the same overall rating for each home |
+| Rejected records | No record in the seven boroughs was rejected |
+| Dual registration | Each dual-registered home has one matching partner |
 | Excluded data | No excluded field or value appears in the published files |
 | Metrics | Every published figure equals the result of its documented query |
 
@@ -101,6 +104,7 @@ These appear in the data quality report but do not stop publication.
 | Beds | Homes with no bed number, or zero |
 | Services | Homes registered for neither type of care home service |
 | Care home field | Locations where CQC's field is blank |
+| Local authority | Care homes in England where CQC gives no local authority |
 | Links | Homes linked to an earlier record that cannot be found |
 | File against API | Homes where the two CQC sources disagree |
 

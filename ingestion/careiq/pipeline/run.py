@@ -6,9 +6,9 @@ from dataclasses import dataclass, field
 import pandas as pd
 from pydantic import BaseModel, ValidationError
 
-from .classify import area, eligibility, rating_state, service_group
-from .config import BOROUGHS
-from .models import Location, ServiceRating
+from ..config import BOROUGHS
+from ..pipeline.classify import area, eligibility, rating_state, service_group
+from ..validation.models import Location, ServiceRating
 
 
 @dataclass(frozen=True)

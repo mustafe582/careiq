@@ -2,7 +2,7 @@ import pandas as pd
 import pytest
 
 from careiq.config import DUAL_COLUMNS, LOCATION_COLUMNS, RATING_COLUMNS
-from careiq.cqc_files import LayoutChanged, find_files, read_table
+from careiq.sources.cqc_files import LayoutChanged, find_files, read_table
 
 LINK = '<a class="x" href="{}"><span>{}</span> <span>(ods, 1MB, English)</span></a>'
 FILTERS = LINK.format("/system/files/a%20b.ods", "Care directory with filters (01 December 2026)")

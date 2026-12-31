@@ -5,7 +5,7 @@ from typing import Annotated, Any
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 
-from .config import NOT_A_RATING, QUESTIONS, RATINGS
+from ..config import NOT_A_RATING, QUESTIONS, RATINGS
 
 
 def _blank_to_none(value: Any) -> Any:

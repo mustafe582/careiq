@@ -2,8 +2,8 @@
 
 from collections.abc import Iterable
 
-from .config import BOROUGHS, RATINGS
-from .models import Location, ServiceRating
+from ..config import BOROUGHS, RATINGS
+from ..validation.models import Location, ServiceRating
 
 RATED_BY_SERVICE = "Rated by service"
 NO_PUBLISHED_RATING = "No published rating"

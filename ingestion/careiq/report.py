@@ -3,8 +3,8 @@
 from collections import Counter
 
 from .config import BOROUGHS, RATINGS, RULE_VERSION
-from .pipeline import Home, Result
-from .quality import STATES, Check
+from .pipeline.run import Home, Result
+from .validation.quality import STATES, Check
 
 
 def _beds(homes: list[Home]) -> int:

@@ -1,8 +1,8 @@
 import pytest
 
-from careiq.pipeline import dual_pairs, run
-from careiq.quality import run_checks
+from careiq.pipeline.run import dual_pairs, run
 from careiq.report import build
+from careiq.validation.quality import run_checks
 
 
 def check(checks, words):
