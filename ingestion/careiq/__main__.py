@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .config import DUAL_COLUMNS, LOCATION_COLUMNS, RATING_COLUMNS
 from .cqc_files import LayoutChanged, download, read_table
-from .pipeline import run
+from .pipeline import dual_pairs, run
 from .quality import run_checks
 from .report import build
 
@@ -34,7 +34,8 @@ def main() -> int:
         "Care directory with ratings": f"{ratings_file[0].published:%d %B %Y}",
     }
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "quality-report.md").write_text(build(result, checks, sources), encoding="utf-8")
+    report = build(result, checks, sources, dual_pairs(result.homes, dual))
+    (args.out / "quality-report.md").write_text(report, encoding="utf-8")
 
     failed = [c for c in checks if c.blocking and not c.passed]
     for check in failed:

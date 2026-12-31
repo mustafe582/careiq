@@ -1,6 +1,6 @@
 import pytest
 
-from careiq.pipeline import run
+from careiq.pipeline import dual_pairs, run
 from careiq.quality import run_checks
 from careiq.report import build
 
@@ -36,6 +36,13 @@ def test_unknown_rating_value_stops_publication(locations, ratings, checked):
     assert not check(checks, "was rejected").passed
 
 
+def test_unknown_rating_value_elsewhere_in_england_also_stops_publication(
+    locations, ratings, checked
+):
+    table = locations({}, {"local_authority": "Kent", "overall_rating": "Splendid"})
+    assert not check(checked(table, ratings())[1], "is a known one").passed
+
+
 def test_bad_record_elsewhere_in_england_does_not_stop_publication(locations, ratings, checked):
     table = locations({}, {"local_authority": "Kent", "latitude": "999"})
     result, checks = checked(table, ratings())
@@ -64,7 +71,7 @@ def test_every_row_is_accounted_for(locations, ratings, checked):
     assert check(checked(table, ratings())[1], "accounted for").detail == "6 of 6"
 
 
-def test_dual_registration_is_flagged_and_both_records_are_kept(locations, ratings, checked):
+def test_dual_registration_is_flagged_and_both_records_are_kept(locations, ratings, dual, checked):
     table = locations(
         {"dual_registration": "Dual Registration", "is_dual_primary": "Y"},
         {"dual_registration": "Dual Registration", "is_dual_primary": "N"},
@@ -72,7 +79,10 @@ def test_dual_registration_is_flagged_and_both_records_are_kept(locations, ratin
     result, checks = checked(table, ratings(), [("TEST-0001", "TEST-0002")])
     assert [h.is_second_registration for h in result.homes] == [False, True]
     assert check(checks, "matching partner").passed
-    assert "| Each dual-registered home once | 1 | 20 |" in build(result, checks, {})
+    pairs = dual_pairs(result.homes, dual(("TEST-0001", "TEST-0002")))
+    report = build(result, checks, {}, pairs)
+    assert "| Each dual-registered home once | 1 | 20 |" in report
+    assert "| Same number of beds | 1 |" in report
 
 
 def test_dual_registration_with_no_partner_stops_publication(locations, ratings, checked):

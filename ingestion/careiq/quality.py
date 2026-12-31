@@ -9,8 +9,8 @@ from dataclasses import dataclass
 import pandas as pd
 
 from .classify import NO_PUBLISHED_RATING, RATED_BY_SERVICE
-from .config import BOROUGHS, RATINGS
-from .pipeline import Result
+from .config import BOROUGHS, NOT_A_RATING, RATINGS
+from .pipeline import Result, dual_pairs
 
 STATES = (*RATINGS, RATED_BY_SERVICE, NO_PUBLISHED_RATING)
 
@@ -56,14 +56,19 @@ def run_checks(
         for h in homes
         if h.ratings and _overall_in_ratings_file(h) != h.location.overall_rating
     ]
-    linked = dict(zip(dual["cqc_location_id"], dual["linked_location_id"], strict=True))
-    primary = {h.location.cqc_location_id: h.location.is_dual_primary for h in homes}
-    duals = [h.location for h in homes if h.location.dual_registration]
-    broken = [
-        d.cqc_location_id
-        for d in duals
-        if primary.get(linked.get(d.cqc_location_id)) is not (not d.is_dual_primary)
+    pairs = dual_pairs(homes, dual)
+    paired = {h.location.cqc_location_id for pair in pairs for h in pair}
+    unpaired = [
+        h.location.cqc_location_id
+        for h in homes
+        if h.location.dual_registration and h.location.cqc_location_id not in paired
     ]
+    published = {
+        str(value).strip()
+        for column in (locations["overall_rating"], ratings["rating_value"])
+        for value in column.dropna().unique()
+    }
+    unknown = sorted(published - {""} - set(RATINGS) - NOT_A_RATING)
     state_total = sum(Counter(h.rating_state for h in homes)[s] for s in STATES)
 
     def listed(name: str, found: list[str], blocking: bool = False) -> Check:
@@ -97,9 +102,10 @@ def run_checks(
             state_total == len(homes),
             f"{state_total} of {len(homes)}",
         ),
+        listed("Every rating value in both files is a known one", unknown, blocking=True),
         Check("No rating is listed twice", repeated == 0, f"{repeated} repeats"),
         listed("Both CQC files give the same overall rating", disagree, blocking=True),
-        listed("Each dual registration has one matching partner", broken, blocking=True),
+        listed("Each dual registration has one matching partner", unpaired, blocking=True),
         listed(
             "Homes with no bed number, or zero", homes_where(lambda h: not h.location.bed_count)
         ),

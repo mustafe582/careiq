@@ -81,6 +81,7 @@ NOT_A_RATING = {
     "Insufficient evidence to rate",
     "No Approved Rating",
     "Not yet assessed",
+    "Evidence requirements partially / not yet scored",
     "Regulations met",
     "Not all regulations met",
 }

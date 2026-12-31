@@ -45,6 +45,18 @@ class Result:
     care_homes_area_unknown: list[str] = field(default_factory=list)
 
 
+def dual_pairs(homes: list[Home], dual: pd.DataFrame) -> list[tuple[Home, Home]]:
+    """Match the two registrations of each dual-registered home, primary first."""
+    linked = dict(zip(dual["cqc_location_id"], dual["linked_location_id"], strict=True))
+    seconds = {h.location.cqc_location_id: h for h in homes if h.is_second_registration}
+    firsts = [h for h in homes if h.location.is_dual_primary and h.location.dual_registration]
+    return [
+        (first, seconds[linked[first.location.cqc_location_id]])
+        for first in firsts
+        if linked.get(first.location.cqc_location_id) in seconds
+    ]
+
+
 def _validate[M: BaseModel](
     model: type[M], table: pd.DataFrame, source: str, local_ids: set[str], rejected: list[Rejection]
 ) -> list[M]:

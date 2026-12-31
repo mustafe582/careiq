@@ -19,7 +19,12 @@ def _table(header: list[str], rows: list[list]) -> list[str]:
     return [line(header), align, *map(line, rows), ""]
 
 
-def build(result: Result, checks: list[Check], sources: dict[str, str]) -> str:
+def build(
+    result: Result,
+    checks: list[Check],
+    sources: dict[str, str],
+    pairs: list[tuple[Home, Home]],
+) -> str:
     homes = result.homes
     blocking = [c for c in checks if c.blocking]
     failed = [c for c in blocking if not c.passed]
@@ -63,6 +68,21 @@ def build(result: Result, checks: list[Check], sources: dict[str, str]) -> str:
             ["Each dual-registered home once", len(once), _beds(once)],
             ["Leaving out dormant homes only", len(active), _beds(active)],
             ["Both adjustments", len(both), _beds(both)],
+        ],
+    )
+
+    def agree(value) -> int:
+        return sum(value(first) == value(second) for first, second in pairs)
+
+    out += _table(
+        ["Dual-registered pairs", "Pairs"],
+        [
+            ["All pairs", len(pairs)],
+            ["Same postcode", agree(lambda h: h.location.postcode)],
+            ["Same borough", agree(lambda h: h.location.local_authority)],
+            ["Same number of beds", agree(lambda h: h.location.bed_count)],
+            ["Same rating state", agree(lambda h: h.rating_state)],
+            ["Same provider", agree(lambda h: h.location.cqc_provider_id)],
         ],
     )
 
