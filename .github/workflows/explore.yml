@@ -1,0 +1,24 @@
+name: Explore CQC layout
+on:
+  push:
+    branches: [explore/cqc-layout]
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install pandas python-calamine
+      - name: Download
+        run: |
+          mkdir raw && cd raw
+          B=https://www.cqc.org.uk/system/files/2026-12
+          for f in "01%20December%202026%20HSCA%20Active%20Locations.ods:filters.ods" "01_December_2026_Latest_ratings.ods:ratings.ods" "01_December_2026_Deactivated_Locations.ods:deactivated.ods"; do
+            curl -fsSL --retry 3 -A "CareIQ data import (github.com/mustafe582/careiq)" -w "${f##*:} %{http_code} %{size_download} %{content_type}\n" -o "${f##*:}" "$B/${f%%:*}" || echo "FAILED ${f##*:}"
+          done
+          ls -la
+      - run: python explore/profile.py raw/*.ods
