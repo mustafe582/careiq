@@ -1,0 +1,15 @@
+# Raw downloads and run output are never committed
+data/raw/
+ingestion/out/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/

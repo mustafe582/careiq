@@ -1,0 +1,35 @@
+# Downloads CQC's current files, checks them and shows the data quality report on the
+# run page. It saves nothing: the raw files are deleted with the runner.
+name: CQC import check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["phase-1/**"]
+    paths: ["ingestion/careiq/**", ".github/workflows/cqc-import-check.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cqc-import-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ingestion
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet .
+      - name: Download and check CQC's files
+        run: python -m careiq --raw "$RUNNER_TEMP/raw" --out out
+      - name: Show the data quality report
+        if: always()
+        run: if [ -f out/quality-report.md ]; then tee -a "$GITHUB_STEP_SUMMARY" < out/quality-report.md; fi
